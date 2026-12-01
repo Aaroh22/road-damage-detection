@@ -75,6 +75,12 @@ I exported the trained model to **ONNX**, a format the browser can run. Vercel s
 
 Here the model drew two overlapping boxes, scored **0.61** and **0.27**. At a cutoff of 0.50 only the first remains. Two boxes do not necessarily mean two separate defects.
 
+### Mobile Browser Preview
+
+<p align="center">
+  <!-- Keep your existing image code here -->
+</p>
+
 <p align="center"><img src="docs/images/home-mobile.png" width="260" alt="Road Damage Detection open on a phone"></p>
 
 ## Project structure and tools
