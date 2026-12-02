@@ -27,7 +27,7 @@ That finding guided several experiments. In the end, I chose **YOLO26s**, the sm
 2. **Convert the labels.** The original files described each box by its corners in pixels. YOLO needs its centre, width, and height relative to the picture. I [converted the labels](src/convert_to_yolo.py) into new files and kept the originals unchanged.
 3. **Set aside images for a fair comparison.** I [split each collection](src/create_splits.py) into training, validation, and test images. The model learned from **30,704** images. I used **3,835** different images to compare ideas and kept the last **3,846** for the final test. The [inspection notebook](notebooks/01_dataset_inspection.ipynb) shows the checks and class counts.
 
-## Model development: what I tried and why
+## Model training: what I tried and why
 
 I compared the experiments using **mAP@50–95**. This score rewards the model for finding the right kind of damage *and* drawing a box close to the marked location. Higher is better. A score of 31% does **not** mean 31% of road photos were correct.
 
@@ -40,7 +40,7 @@ I compared the experiments using **mAP@50–95**. This score rewards the model f
 | 5. Give the model closer views | I added 2,141 close-up crops from Norwegian training photos and adjusted their boxes. I still tested on whole photos. The best overall score stayed below the original; that score alone cannot tell us whether Norway improved. | 30.14% |
 | 6. Use larger images | At 960 pixels, the original medium model scored 29.00%. Three more passes of training at that size raised it to 29.92%. That helped at 960, but the original still did better at 640. | 29.92% |
 | 7. Give rarer damage more weight | I kept the first 11 parts of the medium model fixed and gave it a bigger penalty for mistakes on rarer classes. All four classes scored slightly lower. Since I changed two things together, I cannot say which caused the drop. | 31.66% |
-| 8. Combine the two models | When both models marked the same kind of damage in the same area, I combined their boxes, giving the more confident one more weight. This helped in India and the Czech Republic but scored lower overall than either model alone. | 31.24% |
+| 8. Combine predictions from two models(YOLO26s and YOLO26m) | When both models marked the same kind of damage in the same area, I combined their boxes, giving the more confident one more weight. This helped in India and the Czech Republic but scored lower overall than either model alone. | 31.24% |
 
 **Why try experiment 4?** In **11,720 of the 30,704 training photos (38.2%)**, no cracks or potholes were marked. Norway had many of these photos, and the model also missed a lot of damage there. I wanted to see whether the two were related. I reduced the share of photos with no damage marked to **7.54%**, leaving the validation and test photos unchanged. The share of labeled defects found rose from **54.8% to 56.6%**. One catch: with fewer photos, the model also got fewer chances to learn during each pass.
 
